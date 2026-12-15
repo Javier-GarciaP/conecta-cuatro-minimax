@@ -1,0 +1,11 @@
+.venv/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.playwright-cli/
+
+# material de la materia: no se publica
+documentos/
+# configuración local de herramientas
+.claude/
