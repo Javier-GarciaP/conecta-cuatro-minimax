@@ -36,7 +36,7 @@ const SIDES = [
 
 export default function Settings({ settings, setSettings, human, reset, busy }) {
   return (
-    <div className="grid gap-4">
+    <div className="grid gap-6">
       <Choice
         legend="Rival" name="agente" columns="grid-cols-3" disabled={busy}
         value={settings.agente} options={AGENTS}

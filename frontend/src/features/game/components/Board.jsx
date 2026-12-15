@@ -12,7 +12,8 @@ export default function Board({ rows, legal, winning, turn, disabled, onPlay }) 
   const won = new Set(winning.map(([row, col]) => `${row}-${col}`));
 
   return (
-    <div className="mx-auto w-full max-w-xl">
+    // en pantallas anchas el tablero crece hasta donde alcance el alto de la ventana
+    <div className="mx-auto w-full max-w-2xl lg:max-w-[max(24rem,min(100%,calc((100dvh-17rem)*0.95)))]">
       <div className="mb-2 grid grid-cols-7 gap-1.5 px-3 sm:gap-3 sm:px-5" aria-hidden="true">
         {COLUMNS.map((col) => (
           <div key={col} className="aspect-square">

@@ -5,8 +5,7 @@ import Players from "./Players.jsx";
 import Positions from "./Positions.jsx";
 import Settings from "./Settings.jsx";
 
-const BUTTON = "cursor-pointer rounded-xl px-4 py-2.5 font-semibold disabled:cursor-default disabled:opacity-50";
-const PANEL = "rounded-2xl bg-[#14234d] p-4";
+const PANEL = "rounded-2xl bg-[#14234d] p-5";
 
 function statusText(game, human, busy, played) {
   if (!game) return "Conectando con el servidor";
@@ -24,49 +23,60 @@ export default function Game() {
   const aiPending = game && !over && !busy && game.turno !== human;
 
   return (
-    <main className="mx-auto grid max-w-[88rem] gap-6 p-4 lg:grid-cols-[9rem_minmax(0,1fr)_24rem] lg:p-6">
-      <aside className="content-center">
-        <Players agent={settings.agente} human={human} turn={game?.turno} over={over} />
-      </aside>
+    <div className="mx-auto flex min-h-dvh max-w-[120rem] flex-col gap-5 p-4 lg:px-8 lg:py-5">
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-display text-2xl font-bold">
+          Conecta <span className="text-amber-300">cuatro</span>
+        </h1>
+        <button
+          type="button"
+          className="cursor-pointer rounded-xl bg-amber-400 px-5 py-2.5 font-display font-semibold text-slate-950 hover:bg-amber-300"
+          onClick={() => reset()}
+        >
+          Reiniciar partida
+        </button>
+      </header>
 
-      <section className="grid content-start gap-3">
-        <h1 className="text-center text-lg font-semibold text-slate-300">Conecta cuatro contra la IA</h1>
-        <p role="status" className="text-center text-3xl font-extrabold tracking-tight">
-          {statusText(game, human, busy, state.last !== null)}
-        </p>
-        {error && (
-          <p role="alert" className="mx-auto rounded-lg bg-rose-200 px-3 py-2 text-rose-950">{error}</p>
-        )}
-        {aiPending && (
-          <button type="button" className="cursor-pointer justify-self-center font-semibold text-amber-300 underline" onClick={retryAi}>
-            Pedir la jugada de la IA
-          </button>
-        )}
-        {game && (
-          <Board
-            rows={game.tablero}
-            legal={game.legales}
-            winning={game.ganadoras}
-            turn={game.turno}
-            disabled={busy || over || game.turno !== human}
-            onPlay={play}
-          />
-        )}
-        <div className="mt-2 flex flex-wrap justify-center gap-3">
-          <button type="button" className={`${BUTTON} bg-amber-400 text-slate-950 hover:bg-amber-300`} onClick={() => reset()}>
-            Reiniciar partida
-          </button>
-          <button type="button" className={`${BUTTON} bg-white/10 hover:bg-white/20`} disabled={!game || busy || over} onClick={compare}>
-            Comparar Minimax y alfa-beta
-          </button>
-        </div>
-      </section>
+      {/* móvil: juego, opciones, análisis · escritorio: opciones | juego | análisis */}
+      <main className="grid flex-1 content-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] xl:grid-cols-[22rem_minmax(0,1fr)_23rem] 2xl:grid-cols-[28rem_minmax(0,1fr)_28rem]">
+        <section className="grid content-start gap-3 lg:col-start-2 lg:row-start-1">
+          <div className="mx-auto w-full max-w-2xl">
+            <Players agent={settings.agente} human={human} turn={game?.turno} over={over} />
+          </div>
+          <p role="status" className="text-center font-display text-3xl font-semibold">
+            {statusText(game, human, busy, state.last !== null)}
+          </p>
+          {(error || aiPending) && (
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {error && <p role="alert" className="rounded-lg bg-rose-200 px-3 py-2 text-rose-950">{error}</p>}
+              {aiPending && (
+                <button type="button" className="cursor-pointer font-bold text-amber-300 underline" onClick={retryAi}>
+                  Pedir la jugada de la IA
+                </button>
+              )}
+            </div>
+          )}
+          {game && (
+            <Board
+              rows={game.tablero}
+              legal={game.legales}
+              winning={game.ganadoras}
+              turn={game.turno}
+              disabled={busy || over || game.turno !== human}
+              onPlay={play}
+            />
+          )}
+        </section>
 
-      <aside className="grid content-start gap-4">
-        <div className={PANEL}><Settings {...state} /></div>
-        <div className={PANEL}><Positions load={state.load} setError={state.setError} /></div>
-        <div className={PANEL}><Metrics last={state.last} comparison={state.comparison} /></div>
-      </aside>
-    </main>
+        <aside className="grid content-start gap-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+          <div className={PANEL}><Settings {...state} /></div>
+          <div className={PANEL}><Positions load={state.load} setError={state.setError} /></div>
+        </aside>
+
+        <aside className="content-start lg:col-start-2 xl:col-start-3 xl:row-start-1">
+          <Metrics last={state.last} comparison={state.comparison} canCompare={Boolean(game) && !busy && !over} onCompare={compare} />
+        </aside>
+      </main>
+    </div>
   );
 }

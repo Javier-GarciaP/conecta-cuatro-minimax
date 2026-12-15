@@ -5,24 +5,29 @@ const LABELS = [
   ["podas", "Podas"],
   ["tiempo_ms", "Tiempo (ms)"],
 ];
+const NAMES = { aleatorio: "Aleatorio", minimax: "Minimax", alfabeta: "Alfa-beta" };
+const TITLE = "font-display text-lg font-semibold";
+
+// "—" mientras no hay datos; así las tablas ocupan siempre el mismo espacio
+const show = (data, key) => (data ? (data[key] ?? "no aplica") : "—");
 
 function Table({ columns }) {
   return (
-    <table className="w-full text-sm tabular-nums">
+    <table className="w-full tabular-nums">
       <thead>
-        <tr className="border-b border-white/30 text-left">
-          <th className="py-1 font-semibold">Métrica</th>
+        <tr className="border-b border-white/20 text-sm text-slate-400">
+          <th className="pb-2 text-left font-semibold">Métrica</th>
           {columns.map(([name]) => (
-            <th key={name} className="py-1 text-right font-semibold">{name}</th>
+            <th key={name} className="pb-2 text-right font-semibold">{name}</th>
           ))}
         </tr>
       </thead>
       <tbody>
         {LABELS.map(([key, label]) => (
-          <tr key={key} className="border-b border-white/10">
-            <th className="py-1 text-left font-normal text-slate-300">{label}</th>
+          <tr key={key} className="border-b border-white/10 last:border-0">
+            <th className="py-1.5 text-left font-semibold text-slate-300">{label}</th>
             {columns.map(([name, data]) => (
-              <td key={name} className="py-1 text-right">{data[key] ?? "no aplica"}</td>
+              <td key={name} className="py-1.5 text-right text-lg font-extrabold">{show(data, key)}</td>
             ))}
           </tr>
         ))}
@@ -31,26 +36,35 @@ function Table({ columns }) {
   );
 }
 
-export default function Metrics({ last, comparison }) {
+export default function Metrics({ last, comparison, canCompare, onCompare }) {
   return (
-    <div className="grid gap-4">
-      <section>
-        <h2 className="mb-2 font-semibold">Última decisión de la IA</h2>
-        {last ? (
-          <Table columns={[[last.agente, last]]} />
-        ) : (
-          <p className="text-sm text-slate-300">La IA todavía no ha jugado.</p>
-        )}
+    <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-1">
+      <section className="rounded-2xl bg-[#14234d] p-5">
+        <h2 className={`${TITLE} mb-3`}>Última decisión de la IA</h2>
+        <Table columns={[[last ? NAMES[last.agente] : "IA", last]]} />
       </section>
-      {comparison && (
-        <section>
-          <h2 className="mb-2 font-semibold">Comparación en este tablero</h2>
-          <Table columns={[["minimax", comparison.minimax], ["alfabeta", comparison.alfabeta]]} />
-          <p className="mt-2 text-sm">
-            Alfa-beta visitó <strong className="text-amber-300">{comparison.reduccion_pct} %</strong> menos nodos.
-          </p>
-        </section>
-      )}
+      <section className="rounded-2xl bg-[#14234d] p-5">
+        <h2 className={`${TITLE} mb-3`}>Minimax contra alfa-beta</h2>
+        <button
+          type="button"
+          disabled={!canCompare}
+          onClick={onCompare}
+          className="mb-4 w-full cursor-pointer rounded-xl bg-violet-600 px-4 py-2.5 font-display font-semibold hover:bg-violet-500 disabled:cursor-default disabled:opacity-40"
+        >
+          Comparar en este tablero
+        </button>
+        <Table columns={[["Minimax", comparison?.minimax], ["Alfa-beta", comparison?.alfabeta]]} />
+        <p className="mt-3 flex min-h-8 items-baseline gap-2 text-sm text-slate-300">
+          {comparison ? (
+            <>
+              <strong className="font-display text-2xl text-amber-300">{comparison.reduccion_pct} %</strong>
+              menos nodos con alfa-beta
+            </>
+          ) : (
+            "Compara los dos en el tablero actual, sin jugar."
+          )}
+        </p>
+      </section>
     </div>
   );
 }

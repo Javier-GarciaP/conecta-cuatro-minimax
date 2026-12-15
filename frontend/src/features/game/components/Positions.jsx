@@ -40,7 +40,7 @@ export default function Positions({ load, setError }) {
 
   return (
     <section>
-      <h2 className="mb-2 font-semibold">Posiciones de prueba</h2>
+      <h2 className="mb-3 font-display text-base font-semibold text-slate-300">Posiciones de prueba</h2>
       <div className="grid grid-cols-4 gap-2">
         {positions.map((p) => (
           <button
@@ -55,7 +55,7 @@ export default function Positions({ load, setError }) {
           </button>
         ))}
       </div>
-      <label className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-white/30 p-2 text-sm font-medium hover:bg-white/10 has-focus-visible:outline-3 has-focus-visible:outline-amber-300">
+      <label className="mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed border-white/30 p-2 text-sm font-medium hover:bg-white/10 has-focus-visible:outline-3 has-focus-visible:outline-amber-300">
         <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v4h16v-4" />
         </svg>
