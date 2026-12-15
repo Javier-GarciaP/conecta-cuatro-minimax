@@ -1,4 +1,3 @@
-/** Grupo de opciones visuales. Usa radios nativos: funciona con teclado y lector de pantalla. */
 export default function Choice({ legend, name, value, options, onChange, disabled, columns }) {
   return (
     <fieldset disabled={disabled} className="min-w-0 disabled:opacity-60">

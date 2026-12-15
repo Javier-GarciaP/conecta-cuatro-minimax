@@ -1,7 +1,3 @@
-"""API sin estado: cada petición trae el tablero completo.
-
-Ejecutar desde backend/: .venv/bin/uvicorn connect4.api:app --reload
-"""
 from pathlib import Path
 from typing import Literal
 
@@ -18,7 +14,7 @@ from connect4.positions import build_board, load_all
 
 POSITIONS_DIR = Path(__file__).resolve().parents[2] / "experimentos" / "posiciones"
 SEARCH_AGENTS = {"minimax": MinimaxAgent, "alfabeta": AlphaBetaAgent}
-MAX_DEPTH = 6  # Minimax con más profundidad tarda demasiado para jugar
+MAX_DEPTH = 6
 MAX_EMPTY_FOR_FULL_SEARCH = 12
 
 app = FastAPI(title="Conecta cuatro")
@@ -86,7 +82,6 @@ def metrics_of(decision):
 
 @app.post("/api/state")
 def state(request: StateRequest):
-    """Valida un tablero y, si se envía columna, aplica la jugada."""
     board = build_board(request.tablero, request.turno)
     if request.columna is not None:
         board = open_board(request).drop(request.columna)
@@ -109,23 +104,21 @@ def move(request: MoveRequest):
 
 @app.post("/api/compare")
 def compare(request: CompareRequest):
-    """Minimax y alfa-beta sobre la misma posición, sin jugarla."""
     board = open_board(request)
     depth = resolve_depth(request.profundidad, board)
     results = {name: agent(depth).decide(board) for name, agent in SEARCH_AGENTS.items()}
     reduction = 100 * (1 - results["alfabeta"].nodes / results["minimax"].nodes)
-    return {**{name: metrics_of(d) for name, d in results.items()},
+    return {**{name: metrics_of(decision) for name, decision in results.items()},
             "reduccion_pct": round(reduction, 1)}
 
 
 @app.get("/api/positions")
 def positions():
-    return [{"id": p.id, "descripcion": p.description, "turno": p.board.turn,
-             "tablero": state_of(p.board)["tablero"], "esperado": p.expected}
-            for p in load_all(POSITIONS_DIR)]
+    return [{"id": position.id, "descripcion": position.description, "turno": position.board.turn,
+             "tablero": state_of(position.board)["tablero"], "esperado": position.expected}
+            for position in load_all(POSITIONS_DIR)]
 
 
-# en producción la misma API sirve la web compilada (una sola URL); va al final
 DIST_DIR = Path(__file__).resolve().parents[2] / "frontend" / "dist"
 if DIST_DIR.is_dir():
     app.mount("/", StaticFiles(directory=DIST_DIR, html=True))

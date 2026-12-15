@@ -1,4 +1,3 @@
-"""Partida por consola: aleatorio (X) contra aleatorio (O). Uso: python play_console.py [semilla]"""
 import sys
 
 from connect4.board import Board

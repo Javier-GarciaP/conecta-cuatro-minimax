@@ -7,8 +7,6 @@ from tests.helpers import board_from
 
 @pytest.mark.parametrize("agent_class", [MinimaxAgent, AlphaBetaAgent])
 def test_wins_with_a_diagonal_whose_last_cell_is_supported(agent_class):
-    # X tiene (5,0), (4,1), (3,2). La casilla (2,3) completa la diagonal y
-    # se puede jugar porque la columna 3 ya tiene fichas debajo.
     board = board_from([
         ".......",
         ".......",

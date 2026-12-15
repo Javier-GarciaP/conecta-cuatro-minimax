@@ -12,7 +12,6 @@ export function useGame() {
   const [comparison, setComparison] = useState(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  // cada reinicio o carga sube la versión: las respuestas viejas se descartan
   const version = useRef(0);
 
   const run = useCallback(async (task) => {
@@ -63,7 +62,6 @@ export function useGame() {
       if (state.legales.length) await playAi(state, alive);
     });
 
-  // si la IA no llegó a responder, se le puede volver a pedir la jugada
   const retryAi = () => run((alive) => playAi(game, alive));
 
   const compare = () =>
@@ -78,8 +76,6 @@ export function useGame() {
 
   useEffect(() => {
     reset("X");
-    // solo al montar la página
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return {

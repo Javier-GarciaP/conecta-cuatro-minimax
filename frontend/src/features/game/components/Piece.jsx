@@ -3,7 +3,6 @@ export const COLORS = {
   O: { base: "#22d3ee", light: "#a5f3fc", dark: "#0e7490", name: "turquesa" },
 };
 
-/** Ficha en relieve. Lleva su letra para no depender solo del color. */
 export default function Piece({ player, className = "", style }) {
   const color = COLORS[player];
   return (

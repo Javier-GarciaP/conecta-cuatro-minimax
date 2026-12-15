@@ -37,7 +37,6 @@ export default function Game() {
         </button>
       </header>
 
-      {/* móvil: juego, opciones, análisis · escritorio: opciones | juego | análisis */}
       <main className="grid flex-1 content-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] xl:grid-cols-[22rem_minmax(0,1fr)_23rem] 2xl:grid-cols-[28rem_minmax(0,1fr)_28rem]">
         <section className="grid content-start gap-3 lg:col-start-2 lg:row-start-1">
           <div className="mx-auto w-full max-w-2xl">

@@ -12,13 +12,11 @@ FIELDS = ["posicion", "profundidad", "agente", "jugada", "valor", "nodos", "poda
 
 
 def measure(agent, board, repeats=3):
-    """Decide `repeats` veces y devuelve la decisión con la mediana del tiempo."""
     decisions = [agent.decide(board) for _ in range(repeats)]
-    return replace(decisions[0], time_ms=statistics.median(d.time_ms for d in decisions))
+    return replace(decisions[0], time_ms=statistics.median(decision.time_ms for decision in decisions))
 
 
 def compare_decisions(positions, depths, repeats=3):
-    """Corre Minimax y alfa-beta en cada posición y profundidad; una fila por agente."""
     rows = []
     for position in positions:
         for depth in depths:
@@ -52,28 +50,22 @@ def write_csv(rows, path, fields=FIELDS):
 
 
 def play_game(agent, opponent, agent_side):
-    """Juega una partida completa. Resultado desde el punto de vista de `agent`."""
     players = {agent_side: agent, ("O" if agent_side == "X" else "X"): opponent}
     board = Board.empty()
     while board.winner() is None and not board.is_draw():
         board = board.drop(players[board.turn].choose(board))
     winner = board.winner()
     if winner is None:
-        return "empate"  # tablero lleno: el límite de las reglas
+        return "empate"
     return "victoria" if winner == agent_side else "derrota"
 
 
 def run_games(agents, games=10, first_seed=1):
-    """Cada agente de búsqueda juega `games` partidas contra un aleatorio.
-
-    La mitad como X y la otra mitad como O. `agents` es una lista de
-    (nombre, profundidad, agente). La semilla de la partida i es first_seed + i.
-    """
     rows = []
     for name, depth, agent in agents:
-        for i in range(games):
-            side = "X" if i < games // 2 else "O"
-            seed = first_seed + i
+        for game_index in range(games):
+            side = "X" if game_index < games // 2 else "O"
+            seed = first_seed + game_index
             result = play_game(agent, RandomAgent(seed), side)
             rows.append({"agente": name, "profundidad": depth, "lado": side,
                          "semilla": seed, "resultado": result})
@@ -81,7 +73,6 @@ def run_games(agents, games=10, first_seed=1):
 
 
 def summarize(rows):
-    """Conteo y porcentaje de victorias, empates y derrotas por agente."""
     summary = {}
     for row in rows:
         entry = summary.setdefault(row["agente"], {"victoria": 0, "empate": 0, "derrota": 0, "total": 0})

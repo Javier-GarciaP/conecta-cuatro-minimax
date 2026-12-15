@@ -8,8 +8,7 @@ const LABELS = [
 const NAMES = { aleatorio: "Aleatorio", minimax: "Minimax", alfabeta: "Alfa-beta" };
 const TITLE = "font-display text-lg font-semibold";
 
-// "—" mientras no hay datos; así las tablas ocupan siempre el mismo espacio
-const show = (data, key) => (data ? (data[key] ?? "no aplica") : "—");
+const show = (metrics, key) => (metrics ? (metrics[key] ?? "no aplica") : "—");
 
 function Table({ columns }) {
   return (

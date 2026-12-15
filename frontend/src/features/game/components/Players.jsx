@@ -3,7 +3,6 @@ import Piece from "./Piece.jsx";
 
 const NAMES = { aleatorio: "Aleatorio", minimax: "Minimax", alfabeta: "Alfa-beta" };
 
-/** Tarjeta de un jugador. El borde existe siempre: marcar el turno no mueve nada. */
 export function Player({ kind, piece, role, name, active, reverse }) {
   return (
     <div

@@ -4,14 +4,13 @@ function Die() {
   return (
     <>
       <rect x="18" y="18" width="44" height="44" rx="10" fill="#fff" transform="rotate(-10 40 40)" />
-      {[[29, 31], [49, 27], [40, 40], [31, 53], [51, 49]].map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r="4.5" fill={INK} />
+      {[[29, 31], [49, 27], [40, 40], [31, 53], [51, 49]].map(([centerX, centerY]) => (
+        <circle key={`${centerX}-${centerY}`} cx={centerX} cy={centerY} r="4.5" fill={INK} />
       ))}
     </>
   );
 }
 
-/** Árbol de búsqueda; con `pruned` una rama queda cortada. */
 function Tree({ pruned }) {
   return (
     <>
@@ -22,7 +21,7 @@ function Tree({ pruned }) {
       <circle cx="40" cy="18" r="8" fill="#fcd34d" />
       <circle cx="22" cy="40" r="7" fill="#22d3ee" />
       <circle cx="58" cy="40" r="7" fill="#22d3ee" />
-      {[13, 31, 49].map((x) => <circle key={x} cx={x} cy="62" r="5.5" fill="#f97316" />)}
+      {[13, 31, 49].map((centerX) => <circle key={centerX} cx={centerX} cy="62" r="5.5" fill="#f97316" />)}
       <circle cx="67" cy="62" r="5.5" fill="#f97316" opacity={pruned ? 0.3 : 1} />
       {pruned && <path d="m55 47 16 10M55 57l16-10" stroke="#f43f5e" strokeWidth="5" strokeLinecap="round" />}
     </>

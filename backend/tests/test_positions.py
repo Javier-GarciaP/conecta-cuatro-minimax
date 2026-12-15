@@ -18,10 +18,10 @@ def write_position(tmp_path, rows, turn="X"):
 
 
 def test_the_four_required_positions_exist():
-    assert [p.stem for p in ALL_FILES] == ["inicial", "limite", "tactica", "terminal"]
+    assert [path.stem for path in ALL_FILES] == ["inicial", "limite", "tactica", "terminal"]
 
 
-@pytest.mark.parametrize("path", ALL_FILES, ids=lambda p: p.stem)
+@pytest.mark.parametrize("path", ALL_FILES, ids=lambda path: path.stem)
 def test_every_saved_position_is_valid(path):
     position = load_position(path)
 
@@ -38,14 +38,14 @@ def test_loader_builds_the_board_and_turn():
 
 def test_loader_rejects_a_floating_piece(tmp_path):
     rows = ["......."] * 6
-    rows[2] = "...X..."  # ficha en el aire: debajo no hay nada
+    rows[2] = "...X..."
 
     with pytest.raises(ValueError, match="flotante"):
         load_position(write_position(tmp_path, rows, turn="O"))
 
 
 def test_loader_rejects_piece_counts_that_do_not_match_the_turn(tmp_path):
-    rows = ["......."] * 5 + ["XX....."]  # dos X y ninguna O, pero dice que mueve X
+    rows = ["......."] * 5 + ["XX....."]
 
     with pytest.raises(ValueError, match="turno"):
         load_position(write_position(tmp_path, rows, turn="X"))
@@ -72,4 +72,4 @@ def test_terminal_position_has_the_expected_winner():
     position = load_position(POSITIONS_DIR / "terminal.json")
 
     assert position.board.winner() == position.expected["resultado"]
-    assert position.board.legal_moves() != []  # hay columnas libres, pero la partida ya acabó
+    assert position.board.legal_moves() != []

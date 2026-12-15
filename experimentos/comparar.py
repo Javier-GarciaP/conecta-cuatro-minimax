@@ -1,15 +1,11 @@
-"""Compara Minimax y alfa-beta en las posiciones de prueba y genera resultados/decisiones.csv.
-
-Uso: python experimentos/comparar.py
-"""
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "backend"))
 
-from connect4.experiments import compare_decisions, write_csv  # noqa: E402
-from connect4.positions import load_all  # noqa: E402
+from connect4.experiments import compare_decisions, write_csv
+from connect4.positions import load_all
 
 DEPTHS = [2, 3]
 

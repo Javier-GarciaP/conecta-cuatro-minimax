@@ -35,23 +35,23 @@ export default function Positions({ load, setError }) {
     } catch (problem) {
       setError(problem.message);
     }
-    input.value = ""; // permite volver a elegir el mismo archivo
+    input.value = "";
   };
 
   return (
     <section>
       <h2 className="mb-3 font-display text-base font-semibold text-slate-300">Posiciones de prueba</h2>
       <div className="grid grid-cols-4 gap-2">
-        {positions.map((p) => (
+        {positions.map((position) => (
           <button
-            key={p.id}
+            key={position.id}
             type="button"
-            title={p.descripcion}
-            onClick={() => load(p.tablero, p.turno)}
+            title={position.descripcion}
+            onClick={() => load(position.tablero, position.turno)}
             className="cursor-pointer rounded-xl bg-white/10 p-1.5 text-xs font-medium hover:bg-white/20"
           >
-            <Thumbnail rows={p.tablero} />
-            <span className="mt-1 block">{NAMES[p.id] ?? p.id}</span>
+            <Thumbnail rows={position.tablero} />
+            <span className="mt-1 block">{NAMES[position.id] ?? position.id}</span>
           </button>
         ))}
       </div>

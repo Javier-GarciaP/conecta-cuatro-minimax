@@ -4,7 +4,7 @@ from connect4.api import app
 
 client = TestClient(app)
 EMPTY = ["......."] * 6
-BLOCK = ["......."] * 4 + ["X......", "X.X.OOO"]  # X debe bloquear en la 3
+BLOCK = ["......."] * 4 + ["X......", "X.X.OOO"]
 
 
 def post(path, **body):
@@ -40,7 +40,7 @@ def test_state_applies_the_human_move_and_reports_the_winner():
     data = post("state", tablero=rows, turno="X", columna=3).json()
 
     assert data["ganador"] == "X"
-    assert data["legales"] == []  # la partida terminó: no hay más jugadas
+    assert data["legales"] == []
 
 
 def test_state_without_column_only_validates_a_loaded_position():
@@ -93,7 +93,7 @@ def test_full_search_solves_a_nearly_full_board():
     data = post("move", tablero=rows, turno="X", agente="alfabeta", profundidad="completa").json()
 
     assert data["jugada"] == 1
-    assert data["valor"] == 0  # empate seguro
+    assert data["valor"] == 0
 
 
 def test_compare_runs_minimax_and_alphabeta_on_the_same_position():
@@ -108,7 +108,7 @@ def test_compare_runs_minimax_and_alphabeta_on_the_same_position():
 def test_positions_lists_the_saved_cases():
     data = client.get("/api/positions").json()
 
-    assert [p["id"] for p in data] == ["inicial", "limite", "tactica", "terminal"]
+    assert [position["id"] for position in data] == ["inicial", "limite", "tactica", "terminal"]
     assert data[2]["tablero"] == BLOCK
 
 

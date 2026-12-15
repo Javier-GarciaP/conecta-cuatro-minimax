@@ -3,8 +3,8 @@ from dataclasses import dataclass
 
 from connect4.heuristic import evaluate
 
-WIN_SCORE = 1_000_000  # mucho mayor que cualquier nota heurística
-MOVE_ORDER = (3, 2, 4, 1, 5, 0, 6)  # del centro a los lados
+WIN_SCORE = 1_000_000
+MOVE_ORDER = (3, 2, 4, 1, 5, 0, 6)
 
 
 @dataclass
@@ -12,12 +12,11 @@ class Decision:
     column: int
     value: int
     nodes: int
-    pruned: int  # cortes alfa-beta; Minimax no poda, así que siempre 0
+    pruned: int
     time_ms: float
 
 
 class MinimaxAgent:
-    """Minimax con profundidad limitada. MAX = "X" siempre (perspectiva fija)."""
 
     def __init__(self, depth):
         self.depth = depth
@@ -34,9 +33,8 @@ class MinimaxAgent:
         return Decision(column, value, self.nodes, self.pruned, elapsed)
 
     def _leaf_value(self, board, depth):
-        """Valor si la posición es terminal o se llegó al corte; None si hay que seguir."""
         winner = board.winner()
-        if winner:  # terminal antes del corte; ganar antes vale más
+        if winner:
             return WIN_SCORE + depth if winner == "X" else -WIN_SCORE - depth
         if board.is_draw():
             return 0
@@ -45,7 +43,7 @@ class MinimaxAgent:
         return None
 
     def _search(self, board, depth):
-        self.nodes += 1  # una llamada recursiva = 1 nodo
+        self.nodes += 1
         leaf = self._leaf_value(board, depth)
         if leaf is not None:
             return leaf, None
@@ -58,6 +56,6 @@ class MinimaxAgent:
                 continue
             value, _ = self._search(board.drop(col), depth - 1)
             better = value > best_value if maximizing else value < best_value
-            if better:  # estricto: ante empate se queda la primera (desempate fijo)
+            if better:
                 best_value, best_column = value, col
         return best_value, best_column

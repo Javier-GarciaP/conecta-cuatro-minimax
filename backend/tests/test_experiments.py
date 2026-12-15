@@ -10,7 +10,6 @@ POSITIONS_DIR = Path(__file__).resolve().parents[2] / "experimentos" / "posicion
 
 
 class FakeAgent:
-    """Agente falso: devuelve tiempos conocidos para probar la mediana."""
 
     def __init__(self, times):
         self.times = iter(times)
@@ -35,20 +34,20 @@ def test_one_row_per_position_depth_and_agent():
 
 def test_alphabeta_row_matches_minimax_move_and_value_and_reports_reduction():
     rows = compare_decisions(load_all(POSITIONS_DIR), depths=[3], repeats=1)
-    tactica = {r["agente"]: r for r in rows if r["posicion"] == "tactica"}
+    tactica = {row["agente"]: row for row in rows if row["posicion"] == "tactica"}
     mm, ab = tactica["minimax"], tactica["alfabeta"]
 
     assert (ab["jugada"], ab["valor"]) == (mm["jugada"], mm["valor"])
     assert ab["nodos"] < mm["nodos"]
     assert ab["reduccion_pct"] == round(100 * (1 - ab["nodos"] / mm["nodos"]), 1)
-    assert mm["reduccion_pct"] == ""  # la reducción solo aplica a alfa-beta
+    assert mm["reduccion_pct"] == ""
 
 
 def test_terminal_position_has_no_move():
     rows = compare_decisions(load_all(POSITIONS_DIR), depths=[2], repeats=1)
-    terminal = [r for r in rows if r["posicion"] == "terminal"]
+    terminal = [row for row in rows if row["posicion"] == "terminal"]
 
-    assert all(r["jugada"] == "" and r["nodos"] == 1 for r in terminal)
+    assert all(row["jugada"] == "" and row["nodos"] == 1 for row in terminal)
 
 
 def test_write_csv_creates_header_and_rows(tmp_path):

@@ -1,4 +1,3 @@
-"""Métrica particular: victorias inmediatas, bloqueos y costo según columnas legales."""
 import random
 
 from connect4.board import Board
@@ -8,18 +7,15 @@ COLUMN_FIELDS = ["columnas_legales", "profundidad", "agente", "jugada", "nodos",
 
 
 def immediate_wins(board):
-    """Columnas con las que gana ya el jugador que tiene el turno."""
-    return [c for c in board.legal_moves() if board.drop(c).winner() == board.turn]
+    return [column for column in board.legal_moves() if board.drop(column).winner() == board.turn]
 
 
 def opponent_threats(board):
-    """Columnas donde ganaría el rival si fuera su turno."""
     other = "O" if board.turn == "X" else "X"
     return immediate_wins(Board(board.cells, other))
 
 
 def _random_positions(seed):
-    """Genera sin fin posiciones no terminales de partidas aleatorias (reproducible)."""
     rng = random.Random(seed)
     while True:
         board = Board.empty()
@@ -29,10 +25,6 @@ def _random_positions(seed):
 
 
 def tactical_cases(count, seed):
-    """Devuelve (victorias, bloqueos): `count` posiciones distintas de cada tipo.
-
-    Bloqueo: no puedo ganar, el rival tiene una sola amenaza y bloquearla sí me salva.
-    """
     wins, blocks, seen = [], [], set()
     for board in _random_positions(seed):
         if len(wins) == count and len(blocks) == count:
@@ -50,7 +42,6 @@ def tactical_cases(count, seed):
 
 
 def tactics_metric(agents, wins, blocks):
-    """Cuántas victorias toma y cuántas amenazas bloquea cada (nombre, profundidad, agente)."""
     rows = []
     for name, depth, agent in agents:
         for kind, cases, expected in (("victoria", wins, immediate_wins),
@@ -62,7 +53,6 @@ def tactics_metric(agents, wins, blocks):
 
 
 def positions_by_legal_moves(seed):
-    """Una posición no terminal por cada cantidad de columnas legales (1 a 7)."""
     found = {}
     for board in _random_positions(seed):
         found.setdefault(len(board.legal_moves()), board)

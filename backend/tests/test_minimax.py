@@ -6,7 +6,7 @@ EMPTY_ROWS = ["......."] * 5
 
 
 def test_takes_an_immediate_win():
-    board = board_from(EMPTY_ROWS + ["XXX.OOO"])  # X y O amenazan en la columna 3
+    board = board_from(EMPTY_ROWS + ["XXX.OOO"])
 
     decision = MinimaxAgent(depth=2).decide(board)
 
@@ -17,7 +17,7 @@ def test_takes_an_immediate_win():
 def test_blocks_the_opponents_winning_move():
     board = board_from(
         ["......."] * 4 + ["X......", "X.X.OOO"]
-    )  # X no gana ya; O ganaría en la columna 3
+    )
 
     decision = MinimaxAgent(depth=2).decide(board)
 
@@ -53,7 +53,7 @@ def test_same_position_gives_same_decision_every_time():
 def test_never_chooses_a_full_column():
     board = Board.empty()
     for _ in range(6):
-        board = board.drop(3)  # llena la columna central
+        board = board.drop(3)
 
     decision = MinimaxAgent(depth=2).decide(board)
 

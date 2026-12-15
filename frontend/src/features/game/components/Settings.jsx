@@ -8,7 +8,6 @@ const AGENTS = [
   { value: "alfabeta", label: "Alfa-beta", hint: "Poda las ramas que no sirven" },
 ].map((agent) => ({ ...agent, image: <Avatar kind={agent.value} className="size-14" /> }));
 
-/** Barras crecientes: cuantas más, más niveles del árbol mira la IA. */
 function Levels({ count }) {
   return (
     <span className="flex h-6 items-end gap-px" aria-hidden="true">

@@ -34,7 +34,7 @@ def test_blocking_cases_are_really_saved_by_the_block():
 
     for board in blocks:
         after = board.drop(opponent_threats(board)[0])
-        assert immediate_wins(after) == []  # el rival no gana tras el bloqueo
+        assert immediate_wins(after) == []
 
 
 def test_minimax_depth_two_takes_every_win_and_every_block():
@@ -42,8 +42,8 @@ def test_minimax_depth_two_takes_every_win_and_every_block():
 
     rows = tactics_metric([("minimax", 2, MinimaxAgent(2))], wins, blocks)
 
-    assert {r["tipo"]: r["aciertos"] for r in rows} == {"victoria": 30, "bloqueo": 30}
-    assert all(r["casos"] == 30 and r["porcentaje"] == 100.0 for r in rows)
+    assert {row["tipo"]: row["aciertos"] for row in rows} == {"victoria": 30, "bloqueo": 30}
+    assert all(row["casos"] == 30 and row["porcentaje"] == 100.0 for row in rows)
 
 
 def test_positions_by_legal_moves_covers_one_to_seven_open_columns():
