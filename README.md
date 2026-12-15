@@ -3,7 +3,7 @@
 Game AI Challenge · Introducción a la Inteligencia Artificial · UNET · **Equipo 03**
 
 **Integrantes:** _por completar_
-**Web:** _por completar (URL de Render)_
+**Web:** https://conecta-cuatro-minimax.onrender.com (plan gratuito: si estuvo inactiva, la primera carga puede tardar cerca de un minuto)
 
 Agente que juega Conecta cuatro con **Minimax** y **Minimax con poda alfa-beta**, una web para jugar contra él y los experimentos que comparan ambos. No usa motores externos ni modelos de lenguaje para decidir jugadas.
 
@@ -159,7 +159,7 @@ BFS en la posición `tactica` (`bfs.csv`):
 - **Posiciones perdidas:** si todas las jugadas pierden por igual, elige la primera del orden aunque parezca no defenderse. Mejora: desempatar con la heurística.
 - **La heurística no detecta amenazas dobles ni la paridad** de las filas. Mejora: puntuarlas aparte.
 - **Los casos de bloqueo** excluyen las posiciones donde bloquear es inútil, lo que favorece el 100 %.
-- **En la web**, Minimax con profundidad 6 puede tardar mucho en un servidor gratuito. La búsqueda completa solo se permite con 12 casillas libres o menos.
+- **En la web**, el servidor gratuito es lento: comparar con profundidad 5 tarda unos 27 s (Minimax visita 19 608 nodos) y con 6 puede tardar minutos. La búsqueda completa solo se permite con 12 casillas libres o menos.
 
 ## Registro de uso de IA
 Se usó **Claude Code (Claude Sonnet 5.5)** como asistente de desarrollo. El agente del juego no usa IA generativa para decidir.
@@ -171,6 +171,7 @@ Se usó **Claude Code (Claude Sonnet 5.5)** como asistente de desarrollo. El age
 | Especificación y tareas | redactó la spec en OpenSpec | aprobada por el equipo | `openspec validate` |
 | Posiciones y formatos de salida | propuso 4 posiciones, JSON y 2 CSV | aprobados por el equipo | pruebas de validez de cada posición |
 | Reglas, agentes y experimentos | escribió código y pruebas, explicando cada paso | revisión paso a paso | pruebas escritas antes del código, vistas fallar |
+| Diseño de la interfaz | interfaz mínima con listas desplegables | **el equipo pidió el rediseño como juego**, con imágenes, a partir de una referencia, y la distribución en tres zonas | pruebas en el navegador (escritorio y móvil) |
 | Web y despliegue | escribió la interfaz y el `Dockerfile` | aprobó dependencias y eligió Render | pruebas en el navegador |
 
 **Decisiones técnicas propias** (distintas de lo que recomendó la IA):
