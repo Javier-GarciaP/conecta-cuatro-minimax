@@ -1,0 +1,16 @@
+{
+  "id": "terminal",
+  "descripcion": "Partida terminada: X ya ganó en horizontal",
+  "turno": "O",
+  "tablero": [
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "OOO....",
+    "XXXX..."
+  ],
+  "esperado": {
+    "resultado": "X"
+  }
+}

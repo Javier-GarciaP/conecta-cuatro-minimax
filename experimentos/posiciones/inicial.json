@@ -1,0 +1,16 @@
+{
+  "id": "inicial",
+  "descripcion": "Tablero vacío: empieza X",
+  "turno": "X",
+  "tablero": [
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "......."
+  ],
+  "esperado": {
+    "jugada": 3
+  }
+}

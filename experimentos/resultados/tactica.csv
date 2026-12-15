@@ -1,0 +1,11 @@
+agente,profundidad,tipo,casos,aciertos,porcentaje
+aleatorio,,victoria,100,23,23.0
+aleatorio,,bloqueo,100,18,18.0
+minimax,2,victoria,100,100,100.0
+minimax,2,bloqueo,100,100,100.0
+alfabeta,2,victoria,100,100,100.0
+alfabeta,2,bloqueo,100,100,100.0
+minimax,3,victoria,100,100,100.0
+minimax,3,bloqueo,100,100,100.0
+alfabeta,3,victoria,100,100,100.0
+alfabeta,3,bloqueo,100,100,100.0

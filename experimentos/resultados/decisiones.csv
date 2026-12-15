@@ -1,0 +1,17 @@
+posicion,profundidad,agente,jugada,valor,nodos,podas,tiempo_ms,reduccion_pct
+inicial,2,minimax,3,0,57,0,11.226,
+inicial,2,alfabeta,3,0,21,6,2.816,63.2
+inicial,3,minimax,3,16,400,0,71.333,
+inicial,3,alfabeta,3,16,82,11,12.684,79.5
+limite,2,minimax,1,0,3,0,0.386,
+limite,2,alfabeta,1,0,3,0,0.431,0.0
+limite,3,minimax,1,0,3,0,0.406,
+limite,3,alfabeta,1,0,3,0,0.381,0.0
+tactica,2,minimax,3,13,57,0,10.206,
+tactica,2,alfabeta,3,13,21,6,1.955,63.2
+tactica,3,minimax,3,113,358,0,64.846,
+tactica,3,alfabeta,3,113,46,11,5.324,87.2
+terminal,2,minimax,,1000002,1,0,0.007,
+terminal,2,alfabeta,,1000002,1,0,0.007,0.0
+terminal,3,minimax,,1000003,1,0,0.007,
+terminal,3,alfabeta,,1000003,1,0,0.007,0.0

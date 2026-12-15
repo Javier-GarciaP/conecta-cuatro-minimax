@@ -1,0 +1,16 @@
+{
+  "id": "tactica",
+  "descripcion": "X debe bloquear: O gana en la columna 3",
+  "turno": "X",
+  "tablero": [
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "X......",
+    "X.X.OOO"
+  ],
+  "esperado": {
+    "jugada": 3
+  }
+}
