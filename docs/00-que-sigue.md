@@ -29,8 +29,8 @@
 13. [x] 4.1 API FastAPI.
 14. [x] 4.2 a 4.4 frontend.
 15. [x] BFS comparado con Minimax (3.5), README y registro de IA (5.1, 5.2).
-16. [ ] **5.3: repo público en GitHub y URL en Render**.
-17. [ ] Completar en el README los integrantes y la URL; ensayar la defensa.
+16. [x] 5.3: repo público y web en https://conecta-cuatro-minimax.onrender.com
+17. [ ] Completar en el README los **integrantes**; ensayar la defensa.
 18. [x] Repo público creado: https://github.com/Javier-GarciaP/conecta-cuatro-minimax
 19. [x] Mejora visual (`openspec/changes/ui-juego/`), fusionada a `dev` y `main`.
 

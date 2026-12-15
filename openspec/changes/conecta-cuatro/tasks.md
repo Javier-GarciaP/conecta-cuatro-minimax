@@ -32,4 +32,4 @@
 
 - [x] 5.1 README: reglas, instalación, ejecución, posiciones, resultados, conclusiones
 - [x] 5.2 Registro de IA con al menos dos decisiones técnicas propias
-- [ ] 5.3 Repo en GitHub y URL de la web
+- [x] 5.3 Repo en GitHub y URL de la web
