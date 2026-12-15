@@ -110,3 +110,11 @@ def test_positions_lists_the_saved_cases():
 
     assert [p["id"] for p in data] == ["inicial", "limite", "tactica", "terminal"]
     assert data[2]["tablero"] == BLOCK
+
+
+def test_state_reports_the_winning_cells():
+    rows = ["......."] * 4 + ["OOO....", "XXX...."]
+
+    data = post("state", tablero=rows, turno="X", columna=3).json()
+
+    assert data["ganadoras"] == [[5, 0], [5, 1], [5, 2], [5, 3]]

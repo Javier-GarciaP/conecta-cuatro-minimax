@@ -1,32 +1,58 @@
-const PIECE = {
-  X: "bg-red-600 text-white",
-  O: "bg-yellow-300 text-slate-900",
-  ".": "bg-slate-100",
-};
+import { useState } from "react";
 
-export default function Board({ rows, legal, disabled, onPlay }) {
+import Piece from "./Piece.jsx";
+
+const COLUMNS = [0, 1, 2, 3, 4, 5, 6];
+
+export default function Board({ rows, legal, winning, turn, disabled, onPlay }) {
+  const [hovered, setHovered] = useState(null);
+  const active = !disabled && legal.includes(hovered) ? hovered : null;
+  // fila libre más baja de la columna señalada: solo sirve para la vista previa
+  const landing = active === null ? -1 : rows.map((row) => row[active]).lastIndexOf(".");
+  const won = new Set(winning.map(([row, col]) => `${row}-${col}`));
+
   return (
-    <div className="grid grid-cols-7 gap-1 rounded-2xl bg-blue-800 p-2 sm:gap-2 sm:p-3">
-      {[0, 1, 2, 3, 4, 5, 6].map((col) => (
-        <button
-          key={col}
-          type="button"
-          disabled={disabled || !legal.includes(col)}
-          onClick={() => onPlay(col)}
-          aria-label={`Jugar en la columna ${col}: ${rows.map((row) => row[col]).join(" ")}`}
-          className="grid cursor-pointer gap-1 rounded-lg p-0.5 enabled:hover:bg-blue-600 disabled:cursor-default sm:gap-2"
-        >
-          {rows.map((row, index) => (
-            <span
-              key={index}
-              className={`grid aspect-square w-full place-items-center rounded-full text-lg font-bold sm:text-2xl ${PIECE[row[col]]}`}
-            >
-              {row[col] === "." ? "" : row[col]}
-            </span>
-          ))}
-          <span className="text-sm font-semibold text-white">{col}</span>
-        </button>
-      ))}
+    // en pantallas anchas el tablero crece hasta donde alcance el alto de la ventana
+    <div className="mx-auto w-full max-w-2xl lg:max-w-[max(24rem,min(100%,calc((100dvh-17rem)*0.95)))]">
+      <div className="mb-2 grid grid-cols-7 gap-1.5 px-3 sm:gap-3 sm:px-5" aria-hidden="true">
+        {COLUMNS.map((col) => (
+          <div key={col} className="aspect-square">
+            {col === active && <Piece player={turn} className="size-full" />}
+          </div>
+        ))}
+      </div>
+      <div className="wood grid grid-cols-7 gap-1.5 rounded-2xl p-3 sm:gap-3 sm:p-5" onMouseLeave={() => setHovered(null)}>
+        {COLUMNS.map((col) => (
+          <button
+            key={col}
+            type="button"
+            disabled={disabled || !legal.includes(col)}
+            onClick={() => onPlay(col)}
+            onMouseEnter={() => setHovered(col)}
+            onFocus={() => setHovered(col)}
+            onBlur={() => setHovered(null)}
+            aria-label={`Jugar en la columna ${col}: ${rows.map((row) => row[col]).join(" ")}`}
+            className="grid cursor-pointer gap-1.5 rounded-full disabled:cursor-default sm:gap-3"
+          >
+            {rows.map((row, index) => {
+              const value = row[col];
+              const isWinner = won.has(`${index}-${col}`);
+              return (
+                <span key={index} className="hole relative block aspect-square w-full rounded-full">
+                  {value !== "." && (
+                    <span className="drop absolute inset-0 block" style={{ "--rows": index + 1 }}>
+                      <Piece player={value} className={`size-full ${won.size && !isWinner ? "opacity-35" : ""}`} />
+                    </span>
+                  )}
+                  {isWinner && <span className="absolute -inset-1 rounded-full border-4 border-amber-300" />}
+                  {col === active && index === landing && <Piece player={turn} className="size-full opacity-30" />}
+                </span>
+              );
+            })}
+            <span className="text-sm font-bold text-amber-950">{col}</span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

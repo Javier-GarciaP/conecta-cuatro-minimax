@@ -31,6 +31,8 @@
 15. [x] BFS comparado con Minimax (3.5), README y registro de IA (5.1, 5.2).
 16. [ ] **5.3: repo público en GitHub y URL en Render**.
 17. [ ] Completar en el README los integrantes y la URL; ensayar la defensa.
+18. [x] Repo público creado: https://github.com/Javier-GarciaP/conecta-cuatro-minimax
+19. [x] Mejora visual (`openspec/changes/ui-juego/`), fusionada a `dev` y `main`.
 
 ## Pasos de construcción
 1. Tablero y reglas + tests

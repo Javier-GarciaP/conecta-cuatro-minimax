@@ -7,6 +7,18 @@ Game AI Challenge · Introducción a la Inteligencia Artificial · UNET · **Equ
 
 Agente que juega Conecta cuatro con **Minimax** y **Minimax con poda alfa-beta**, una web para jugar contra él y los experimentos que comparan ambos. No usa motores externos ni modelos de lenguaje para decidir jugadas.
 
+## Cómo es el juego
+
+![Partida contra el agente alfa-beta, con el análisis de su última decisión y la comparación con Minimax](docs/img/juego.png)
+
+Juegas contra la IA sobre un tablero de madera. Al pasar el cursor por una columna ves tu ficha flotando y el hueco donde caerá; al ganar, se resaltan las cuatro fichas en línea.
+
+- **Izquierda:** eliges rival (aleatorio, Minimax o alfa-beta), profundidad de búsqueda y tu ficha, o cargas una posición de prueba (por su miniatura o desde un JSON).
+- **Centro:** el marcador «VS» con quién tiene el turno, el resultado y el tablero.
+- **Derecha:** la última decisión de la IA (columna, valor, nodos, podas y tiempo) y la comparación de Minimax contra alfa-beta en el tablero actual, sin jugar la partida.
+
+Las columnas se numeran de 0 a 6, igual que en las posiciones y los CSV.
+
 ## Reglas
 - Tablero de 6 filas × 7 columnas. Empieza `X`.
 - Se elige una columna no llena y la ficha cae a la casilla libre más baja.
