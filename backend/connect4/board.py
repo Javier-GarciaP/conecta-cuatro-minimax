@@ -51,5 +51,18 @@ class Board:
                 return False
         return True
 
+    def winning_cells(self):
+        """Casillas (fila, columna) que forman cuatro o más en línea, ordenadas."""
+        cells = set()
+        for row in range(ROWS):
+            for col in range(COLS):
+                player = self.cells[row][col]
+                if player == EMPTY:
+                    continue
+                for d_row, d_col in DIRECTIONS:
+                    if self._four_from(row, col, d_row, d_col, player):
+                        cells.update((row + d_row * i, col + d_col * i) for i in range(4))
+        return sorted(cells)
+
     def is_draw(self):
         return self.winner() is None and not self.legal_moves()

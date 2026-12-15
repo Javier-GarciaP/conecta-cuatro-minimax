@@ -55,6 +55,7 @@ def state_of(board):
         "turno": board.turn,
         "ganador": winner,
         "empate": draw,
+        "ganadoras": board.winning_cells(),
         "legales": [] if winner or draw else board.legal_moves(),
     }
 

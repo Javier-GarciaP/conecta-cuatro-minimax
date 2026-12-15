@@ -140,3 +140,19 @@ def test_board_with_winner_is_not_a_draw():
 
     assert board.winner() == "X"
     assert board.is_draw() is False
+
+
+def test_winning_cells_are_the_four_in_line():
+    board = board_from(["......."] * 4 + ["OOO....", "XXXX..."])
+
+    assert board.winning_cells() == [(5, 0), (5, 1), (5, 2), (5, 3)]
+
+
+def test_winning_cells_include_every_piece_of_a_longer_line():
+    board = board_from(["......."] * 5 + ["XXXXX.."])
+
+    assert board.winning_cells() == [(5, 0), (5, 1), (5, 2), (5, 3), (5, 4)]
+
+
+def test_winning_cells_are_empty_without_a_winner():
+    assert Board.empty().winning_cells() == []
