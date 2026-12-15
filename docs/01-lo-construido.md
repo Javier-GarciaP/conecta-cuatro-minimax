@@ -103,5 +103,10 @@ Spec `openspec/changes/ui-juego/`. Sin dependencias nuevas; las imágenes son SV
 - Componentes: `Board` (tablero de madera, ficha flotante, caída, línea ganadora), `Piece`, `Avatar`, `Players` (panel VS), `Choice` (radios nativos con imagen, usables con teclado), `Settings`, `Positions` (miniaturas y carga de JSON), `Metrics`.
 - `Controls.jsx` se eliminó (lo reemplazan `Settings` y `Positions`).
 
+### Paso 9: distribución y tipografía (2026-12-15)
+- Tres zonas en pantalla ancha (opciones, juego, análisis); en móvil: juego, opciones, análisis.
+- Marcador VS encima del tablero; el borde de turno existe siempre y las tablas muestran «—» sin datos, así nada salta.
+- El tamaño del tablero depende del alto de la ventana. Fuentes Fredoka y Nunito desde Google Fonts (con fuente del sistema de respaldo).
+
 ## Conceptos aprendidos
 _Se irán enlazando aquí (minimax, alfa-beta, heurística)._

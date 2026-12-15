@@ -14,6 +14,7 @@
 - [x] 3.1 Tarjetas de agente, profundidad y color
 - [x] 3.2 Miniaturas de posiciones y botón para cargar JSON
 - [x] 3.3 Métricas y comparación integradas al nuevo estilo
+- [x] 3.4 Distribución a tres zonas sin saltos, tipografía Fredoka y Nunito
 
 ## 4. Cierre
 

@@ -36,3 +36,10 @@ La web MUST conservar reinicio, turno y resultado, métricas de la última decis
 #### Scenario: Comparar
 - **WHEN** la persona pide comparar en la posición actual
 - **THEN** se muestran las métricas de Minimax y alfa-beta
+
+### Requirement: Distribución estable en pantalla
+En pantallas anchas la web SHALL repartir opciones, juego y análisis en tres zonas, con la última decisión y la comparación MM contra AB siempre presentes. Jugar, comparar o cambiar de agente MUST NOT desplazar el tablero ni el marcador.
+
+#### Scenario: Comparar sin saltos
+- **WHEN** la persona juega o compara
+- **THEN** el marcador y el tablero quedan en el mismo sitio
