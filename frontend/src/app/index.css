@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+body {
+  background: var(--color-slate-100);
+  color: var(--color-slate-900);
+}
+
+::selection {
+  background: var(--color-blue-200);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-blue-600);
+  outline-offset: 2px;
+}
