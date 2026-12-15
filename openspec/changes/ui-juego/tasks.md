@@ -18,4 +18,4 @@
 
 ## 4. Cierre
 
-- [ ] 4.1 Prueba en navegador (escritorio, móvil y teclado), docs y PR a dev
+- [x] 4.1 Prueba en navegador (escritorio, móvil y teclado), docs y PR a dev

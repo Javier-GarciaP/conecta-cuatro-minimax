@@ -32,7 +32,7 @@
 16. [ ] **5.3: repo público en GitHub y URL en Render**.
 17. [ ] Completar en el README los integrantes y la URL; ensayar la defensa.
 18. [x] Repo público creado: https://github.com/Javier-GarciaP/conecta-cuatro-minimax
-19. [ ] Mejora visual (`openspec/changes/ui-juego/`): hecha en `feature/ui-juego`, falta PR a `dev` y `main`.
+19. [x] Mejora visual (`openspec/changes/ui-juego/`), fusionada a `dev` y `main`.
 
 ## Pasos de construcción
 1. Tablero y reglas + tests
