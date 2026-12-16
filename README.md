@@ -31,6 +31,7 @@ Solo hace falta [Docker](https://docs.docker.com/get-docker/) con Docker Compose
 git clone https://github.com/Javier-GarciaP/conecta-cuatro-minimax.git
 cd conecta-cuatro-minimax
 docker compose up --build
+docker compose down   # apaga la web y la API
 ```
 
 | Qué | Dirección |
