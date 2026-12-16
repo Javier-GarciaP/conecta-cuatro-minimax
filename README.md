@@ -165,6 +165,35 @@ BFS en la posición `tactical` (`bfs.csv`):
 - BFS, UCS, Greedy y A* buscan un **camino** a una meta suponiendo que quien busca elige todas las acciones. Aquí el rival elige cada dos niveles y lo hace en contra. La respuesta no es un camino sino una decisión que aguante cualquier réplica.
 - UCS minimizaría el costo (todas las jugadas cuestan 1), Greedy seguiría la heurística y A* costo más heurística; ninguno modela al adversario.
 
+
+## Reproducción e interpretación de los resultados
+
+Para comprobar el comportamiento de Minimax y alfa-beta desde la interfaz web:
+
+1. Cargar la posición `initial`.
+2. Seleccionar profundidad 2 y ejecutar la comparación de agentes.
+3. Verificar que ambos seleccionen la columna 3 y obtengan el mismo valor.
+4. Repetir el procedimiento con profundidad 3.
+5. Cargar la posición `tactical` y verificar el bloqueo de la amenaza rival.
+
+### Interpretación de las métricas
+
+En la posición inicial, a profundidad 3, Minimax visita 400 nodos: 1 correspondiente al estado inicial, 7 al primer nivel, 49 al segundo y 343 al tercero.
+
+Alfa-beta visita 82 nodos bajo las mismas condiciones, lo que representa una reducción del 79,5 %.
+
+La reducción porcentual se calcula como:
+
+`100 * (1 - nodos alfa-beta / nodos Minimax)`
+
+### Diagnóstico de resultados
+
+- Valores diferentes: revisar la profundidad, la evaluación y las condiciones de poda.
+- Igual valor con jugadas diferentes: revisar el orden de exploración y el desempate.
+- Diferencias en los tiempos: considerar el rendimiento del dispositivo y la carga del servidor.
+
+Los tiempos obtenidos desde la interfaz pueden diferir de los resultados experimentales registrados en los CSV.
+
 ## Conclusiones
 - Alfa-beta decide igual que Minimax con mucho menos trabajo, y la ventaja crece con la profundidad: en el tablero vacío pasa de 63 % menos nodos (prof. 2) a 93 % (prof. 4 y 5).
 - Sin varias ramas no hay nada que podar (`limit` y `terminal`).
