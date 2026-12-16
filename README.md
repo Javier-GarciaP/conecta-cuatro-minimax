@@ -2,7 +2,7 @@
 
 Game AI Challenge · Introducción a la Inteligencia Artificial · UNET · **Equipo 03**
 
-**Integrantes:** _por completar_
+**Integrantes:** Javier Chacon, José García, Mariangela Raguá y Kevin Orduz
 **Web:** https://conecta-cuatro-minimax.onrender.com (plan gratuito: si estuvo inactiva, la primera carga puede tardar cerca de un minuto)
 
 Agente que juega Conecta cuatro con **Minimax** y **Minimax con poda alfa-beta**, una web para jugar contra él y los experimentos que comparan ambos. No usa motores externos ni modelos de lenguaje para decidir jugadas.
