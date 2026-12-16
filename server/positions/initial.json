@@ -1,0 +1,16 @@
+{
+  "id": "initial",
+  "description": "Empty board: X starts",
+  "turn": "X",
+  "board": [
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "......."
+  ],
+  "expected": {
+    "move": 3
+  }
+}

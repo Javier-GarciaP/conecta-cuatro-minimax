@@ -1,8 +1,0 @@
-posicion,profundidad_maxima,nivel,nodos_bfs,total_bfs,nodos_minimax
-tactica,2,0,1,57,57
-tactica,2,1,7,57,57
-tactica,2,2,49,57,57
-tactica,3,0,1,358,358
-tactica,3,1,7,358,358
-tactica,3,2,49,358,358
-tactica,3,3,301,358,358

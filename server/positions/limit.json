@@ -1,0 +1,16 @@
+{
+  "id": "limit",
+  "description": "Almost full: a single legal column and it ends in a draw",
+  "turn": "X",
+  "board": [
+    "O.XOXOX",
+    "O.XXOXX",
+    "OXOXOXO",
+    "XOXOOOX",
+    "XOOOXXO",
+    "XXOXOXO"
+  ],
+  "expected": {
+    "move": 1
+  }
+}
