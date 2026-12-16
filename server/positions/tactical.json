@@ -1,0 +1,16 @@
+{
+  "id": "tactical",
+  "description": "X must block: O wins in column 3",
+  "turn": "X",
+  "board": [
+    ".......",
+    ".......",
+    ".......",
+    ".......",
+    "X......",
+    "X.X.OOO"
+  ],
+  "expected": {
+    "move": 3
+  }
+}
